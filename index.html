@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">Rose Perfumes | Luxury Fragrances Sri Lanka</title>
+    <style>
+        :root {
+            --primary: #c2185b;
+            --primary-dark: #880e4f;
+            --bg-light: #fdf8fa;
+            --text-dark: #222222;
+            --text-muted: #666666;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg-light); color: var(--text-dark); line-height: 1.6; }
+
+        .top-bar { background: var(--primary-dark); color: #fff; text-align: center; padding: 8px; font-size: 13px; font-weight: 600; }
+        header { background: #fff; padding: 15px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 24px; font-weight: 800; color: var(--primary); letter-spacing: 1px; }
+        .hotline { font-size: 14px; font-weight: 600; color: var(--primary); }
+
+        .hero { background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%); padding: 40px 20px; text-align: center; border-bottom: 1px solid #f48fb1; }
+        .hero h1 { font-size: 32px; color: var(--primary-dark); margin-bottom: 10px; }
+        .hero p { font-size: 16px; color: #444; max-width: 650px; margin: 0 auto 20px; }
+        .hero-btn { display: inline-block; background: var(--primary); color: #fff; padding: 12px 28px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 15px; transition: 0.3s; }
+        .hero-btn:hover { background: var(--primary-dark); }
+
+        .container { max-width: 1150px; margin: 30px auto; padding: 0 15px; }
+        .section-title { text-align: center; font-size: 26px; margin-bottom: 25px; color: #111; }
+        .section-title span { color: var(--primary); }
+
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; }
+        .product-card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.06); transition: 0.3s; position: relative; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid #eee; }
+        .product-card:hover { transform: translateY(-5px); }
+        .badge { position: absolute; top: 12px; left: 12px; background: #e91e63; color: #fff; padding: 4px 12px; border-radius: 50px; font-size: 12px; font-weight: bold; }
+        .product-img { width: 100%; height: 240px; object-fit: cover; cursor: pointer; }
+        
+        .card-body { padding: 18px; text-align: center; }
+        .card-title { font-size: 18px; font-weight: 700; margin-bottom: 6px; color: #222; cursor: pointer; }
+        .card-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 12px; }
+        .price-row { margin-bottom: 15px; }
+        .old-p { text-decoration: line-through; color: #999; font-size: 14px; margin-right: 8px; }
+        .new-p { color: var(--primary); font-size: 20px; font-weight: 800; }
+        .btn-buy { width: 100%; background: var(--primary); color: #fff; border: none; padding: 12px; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; }
+        .btn-buy:hover { background: var(--primary-dark); }
+
+        .trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 40px; text-align: center; }
+        .trust-card { background: #fff; padding: 18px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); font-size: 14px; font-weight: 600; }
+
+        /* Modals */
+        .modal { display: none; position: fixed; z-index: 999; left: 0; top: 0; width: 100%; height: 100%; overflow-y: auto; background-color: rgba(0,0,0,0.65); padding: 15px; }
+        .modal-content { background-color: #fff; margin: 20px auto; padding: 25px; border-radius: 12px; max-width: 900px; position: relative; }
+        .close-btn { position: absolute; right: 20px; top: 15px; font-size: 28px; font-weight: bold; color: #666; cursor: pointer; }
+
+        .modal-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 25px; margin-top: 10px; }
+        .modal-img { width: 100%; border-radius: 10px; border: 1px solid #eee; }
+        .order-box { background: #fdf8fa; padding: 18px; border-radius: 10px; border: 1px solid #f48fb1; margin-top: 15px; }
+        .form-group { margin-bottom: 10px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 9px 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
+        .btn-submit { width: 100%; background: #25D366; color: #fff; border: none; padding: 14px; font-size: 16px; font-weight: bold; border-radius: 8px; cursor: pointer; margin-top: 8px; }
+
+        /* Admin Panel Styles */
+        .admin-box { background: #fafafa; border: 1px solid #e0e0e0; border-radius: 10px; padding: 15px; margin-bottom: 18px; }
+        .admin-box h3 { margin-bottom: 12px; color: var(--primary-dark); font-size: 17px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .admin-item { display: flex; justify-content: space-between; align-items: center; background: #fff; border: 1px solid #e5e5e5; padding: 10px 12px; border-radius: 8px; margin-bottom: 8px; gap: 8px; flex-wrap: wrap; }
+        .admin-actions { display: flex; gap: 6px; align-items: center; }
+        .btn-mini { border: none; padding: 6px 10px; border-radius: 5px; cursor: pointer; font-size: 12px; font-weight: 600; }
+        .btn-edit { background: #ffa000; color: #fff; }
+        .btn-del { background: #e53935; color: #fff; }
+        .btn-move { background: #eceff1; color: #222; }
+        .btn-add { background: #1976d2; color: #fff; border: none; padding: 11px 15px; border-radius: 6px; cursor: pointer; font-weight: bold; width: 100%; margin-top: 8px; }
+        .btn-cancel { background: #757575; color: #fff; border: none; padding: 9px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; margin-top: 8px; }
+        .btn-export { background: #2e7d32; color: #fff; border: none; padding: 14px; border-radius: 8px; cursor: pointer; font-weight: bold; width: 100%; margin-top: 10px; font-size: 16px; }
+
+        footer { text-align: center; padding: 25px; margin-top: 50px; background: #222; color: #aaa; font-size: 14px; }
+        .admin-link { color: #888; text-decoration: none; font-size: 12px; cursor: pointer; display: inline-block; margin-top: 10px; }
+
+        @media (max-width: 768px) {
+            .modal-grid, .trust-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar" id="displayTopBar"></div>
+
+    <header>
+        <div class="logo" id="displayBrand"></div>
+        <div class="hotline" id="displayHotline"></div>
+    </header>
+
+    <section class="hero">
+        <h1 id="displayHeroTitle"></h1>
+        <p id="displayHeroSub"></p>
+        <a href="#products" class="hero-btn" id="displayHeroBtn"></a>
+    </section>
+
+    <div class="container" id="products">
+        <h2 class="section-title" id="displaySectionTitle"></h2>
+        <div class="product-grid" id="productGrid"></div>
+
+        <div class="trust-grid">
+            <div class="trust-card" id="displayTrust1"></div>
+            <div class="trust-card" id="displayTrust2"></div>
+            <div class="trust-card" id="displayTrust3"></div>
+        </div>
+    </div>
+
+    <!-- Customer Order Modal -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('orderModal')">&times;</span>
+            <div class="modal-grid">
+                <div>
+                    <img id="modalImg" src="" alt="Perfume" class="modal-img">
+                    <p id="modalDesc" style="font-size: 14px; color: #444; margin-top: 12px;"></p>
+                </div>
+                <div>
+                    <h2 id="modalTitle" style="font-size: 22px; color: #111;"></h2>
+                    <div style="margin: 8px 0;">
+                        <span id="modalOldPrice" class="old-p"></span>
+                        <span id="modalNewPrice" class="new-p"></span>
+                    </div>
+                    <p id="modalNotes" style="font-size: 13px; background: #fff0f5; padding: 8px; border-radius: 6px; margin-bottom: 10px;"></p>
+
+                    <div class="order-box">
+                        <h4 style="color: var(--primary-dark); margin-bottom: 10px; text-align: center;">🛍️ දැන්ම ඇණවුම් කරන්න (COD)</h4>
+                        <form id="whatsappOrderForm">
+                            <input type="hidden" id="selectedProduct">
+                            <input type="hidden" id="selectedPrice">
+                            <div class="form-group"><label>ඔබේ නම (Full Name) *</label><input type="text" id="custName" required></div>
+                            <div class="form-group"><label>දුරකථන අංකය (Phone) *</label><input type="tel" id="custPhone" required></div>
+                            <div class="form-group"><label>ලිපිනය (Address) *</label><input type="text" id="custAddress" required></div>
+                            <div class="form-group">
+                                <label>ප්‍රමාණය (Quantity)</label>
+                                <select id="custQty">
+                                    <option value="1 Bottle">1 Bottle (+ Delivery Rs. 350)</option>
+                                    <option value="2 Bottles (Free Delivery)">2 Bottles (FREE Delivery 🔥)</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn-submit">Confirm Order via WhatsApp ➔</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Full Admin Editor Modal -->
+    <div id="adminModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('adminModal')">&times;</span>
+            <h2 style="color: var(--primary); margin-bottom: 12px;">⚙️ Rose Perfumes - Full Site Editor</h2>
+
+            <div style="background: #fff8e1; padding: 12px; border-radius: 8px; font-size: 13px; margin-bottom: 16px; border: 1px solid #ffe082;">
+                <b>සම්පූර්ණ පාලනය:</b> පහත සෑම කොටසක්ම Edit කර වහාම Preview බලන්න. අවසානයේ <b>"Save & Copy Updated Code for GitHub"</b> ඔබා GitHub හි <code>index.html</code> වෙත Paste කරන්න.
+            </div>
+
+            <!-- 1. Brand & Top Settings -->
+            <div class="admin-box">
+                <h3>1. Brand, Top Bar & Contact Settings</h3>
+                <div class="form-group"><label>Top Bar Text</label><input type="text" id="editTopBar"></div>
+                <div class="grid-2">
+                    <div class="form-group"><label>Brand Name</label><input type="text" id="editBrand"></div>
+                    <div class="form-group"><label>Hotline Text</label><input type="text" id="editHotline"></div>
+                </div>
+                <div class="grid-2">
+                    <div class="form-group"><label>WhatsApp Number (94 සමඟ, බිංදුව නැතිව)</label><input type="text" id="editWhatsapp"></div>
+                    <div class="form-group"><label>Browser Tab Title</label><input type="text" id="editPageTitle"></div>
+                </div>
+            </div>
+
+            <!-- 2. Hero & Section Headings -->
+            <div class="admin-box">
+                <h3>2. Hero Banner & Section Headings</h3>
+                <div class="form-group"><label>Hero Main Title</label><input type="text" id="editHeroTitle"></div>
+                <div class="form-group"><label>Hero Subtitle</label><textarea id="editHeroSub" rows="2"></textarea></div>
+                <div class="grid-2">
+                    <div class="form-group"><label>Hero Button Text</label><input type="text" id="editHeroBtn"></div>
+                    <div class="form-group"><label>Products Section Title</label><input type="text" id="editSectionTitle"></div>
+                </div>
+            </div>
+
+            <!-- 3. Trust Badges & Footer -->
+            <div class="admin-box">
+                <h3>3. Trust Badges & Footer</h3>
+                <div class="grid-3">
+                    <div class="form-group"><label>Badge 1</label><input type="text" id="editTrust1"></div>
+                    <div class="form-group"><label>Badge 2</label><input type="text" id="editTrust2"></div>
+                    <div class="form-group"><label>Badge 3</label><input type="text" id="editTrust3"></div>
+                </div>
+                <div class="form-group"><label>Footer Text</label><input type="text" id="editFooter"></div>
+                <button type="button" class="btn-add" style="background:#455a64;" onclick="applyGeneralSettings()">✓ Apply Site Text Changes</button>
+            </div>
+
+            <!-- 4. Existing Perfumes -->
+            <div class="admin-box">
+                <h3>4. Manage Existing Perfumes (Edit / Order / Delete)</h3>
+                <div id="adminProductList"></div>
+            </div>
+
+            <!-- 5. Add or Edit Perfume Form -->
+            <div class="admin-box">
+                <h3 id="productFormHeading">5. Add New Perfume</h3>
+                <input type="hidden" id="editingIndex" value="-1">
+                <div class="grid-2">
+                    <div class="form-group"><label>Perfume Name *</label><input type="text" id="pName" placeholder="Rose Royal Oud (100ml)"></div>
+                    <div class="form-group"><label>Short Subtitle</label><input type="text" id="pSub" placeholder="Unisex | Long Lasting"></div>
+                </div>
+                <div class="grid-3">
+                    <div class="form-group"><label>Old Price</label><input type="text" id="pOld" placeholder="Rs. 4,500"></div>
+                    <div class="form-group"><label>Sale Price *</label><input type="text" id="pNew" placeholder="Rs. 3,490"></div>
+                    <div class="form-group"><label>Badge</label><input type="text" id="pBadge" placeholder="BEST SELLER"></div>
+                </div>
+                <div class="form-group"><label>Image File Name or URL (උදා: perfume1.jpg හෝ https://...)</label><input type="text" id="pImg"></div>
+                <div class="form-group"><label>Fragrance Notes</label><input type="text" id="pNotes" placeholder="🌿 Notes: Damask Rose, Oud, Vanilla"></div>
+                <div class="form-group"><label>Full Description</label><textarea id="pDesc" rows="2"></textarea></div>
+                <button type="button" class="btn-add" id="saveProductBtn" onclick="saveProductForm()">+ Add Perfume</button>
+                <button type="button" class="btn-cancel" id="cancelEditBtn" style="display:none;" onclick="resetProductForm()">Cancel Edit</button>
+            </div>
+
+            <button type="button" class="btn-export" onclick="exportUpdatedCode()">💾 Save & Copy Updated Code for GitHub</button>
+        </div>
+    </div>
+
+    <footer>
+        <p id="displayFooter"></p>
+        <span class="admin-link" onclick="openAdmin()">⚙️ Admin Edit</span>
+    </footer>
+
+    <!-- SITE DATA START (Admin Panel මගින් ස්වයංක්‍රීයව Update වේ) -->
+    <script id="site-config">
+        let siteData = {
+            pageTitle: "Rose Perfumes | Luxury Fragrances Sri Lanka",
+            topBar: "🚚 Islandwide Cash on Delivery | 100% Original & Long-Lasting Perfumes",
+            brand: "ROSE PERFUMES",
+            hotline: "📞 07X-XXXXXXX",
+            whatsapp: "94700000000",
+            heroTitle: "Discover Your Signature Scent",
+            heroSub: "පැය 8 - 12 දක්වා පවතින උසස් තත්ත්වයේ සුවඳ විලවුන් දැන් ඔබේ නිවසටම ගෙන්වා ගන්න.",
+            heroBtn: "Shop Collection ➔",
+            sectionTitle: "Our Best Selling Perfumes",
+            trust1: "🚚 දින 2-3ක් ඇතුළත නිවසටම",
+            trust2: "💵 භාණ්ඩය ලැබුණු පසු ගෙවන්න (COD)",
+            trust3: "✨ පැය 12ක් දක්වා පවතින සුවඳ",
+            footer: "© 2026 Rose Perfumes Sri Lanka. All Rights Reserved.",
+            products: [
+                {
+                    id: 1,
+                    name: "Rose Royal Oud (100ml)",
+                    subtitle: "Unisex | Woody & Floral Luxury Scent",
+                    oldPrice: "Rs. 4,500",
+                    newPrice: "Rs. 3,490",
+                    badge: "BEST SELLER",
+                    image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80",
+                    notes: "🌿 Notes: Damask Rose, Agarwood (Oud), Vanilla & Amber",
+                    desc: "විශේෂ අවස්ථාවන් සඳහා මෙන්ම දෛනික භාවිතයටද ඉතාමත් සුදුසු, පැය 12ක් දක්වා සුවඳ රඳා පවතින Luxury Perfume එකකි."
+                },
+                {
+                    id: 2,
+                    name: "Rose Velvet Bloom (100ml)",
+                    subtitle: "For Women | Sweet Floral & Fruity",
+                    oldPrice: "Rs. 4,200",
+                    newPrice: "Rs. 3,190",
+                    badge: "24% OFF",
+                    image: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=600&q=80",
+                    notes: "🌿 Notes: Pink Rose, Jasmine, Sweet Peach & White Musk",
+                    desc: "කාන්තාවන් සඳහාම විශේෂයෙන් නිපදවූ මෘදු, ආකර්ෂණීය මල් සුවඳකින් යුත් සුවඳ විලවුන් වර්ගයකි."
+                }
+            ]
+        };
+    </script>
+    <!-- SITE DATA END -->
+
+    <script>
+        function renderSite() {
+            document.getElementById('pageTitle').innerText = siteData.pageTitle;
+            document.getElementById('displayTopBar').innerText = siteData.topBar;
+            document.getElementById('displayBrand').innerText = siteData.brand;
+            document.getElementById('displayHotline').innerText = siteData.hotline;
+            document.getElementById('displayHeroTitle').innerText = siteData.heroTitle;
+            document.getElementById('displayHeroSub').innerText = siteData.heroSub;
+            document.getElementById('displayHeroBtn').innerText = siteData.heroBtn;
+            document.getElementById('displaySectionTitle').innerText = siteData.sectionTitle;
+            document.getElementById('displayTrust1').innerText = siteData.trust1;
+            document.getElementById('displayTrust2').innerText = siteData.trust2;
+            document.getElementById('displayTrust3').innerText = siteData.trust3;
+            document.getElementById('displayFooter').innerText = siteData.footer;
+
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = "";
+            siteData.products.forEach(p => {
+                grid.innerHTML += `
+                    <div class="product-card">
+                        ${p.badge ? `<span class="badge">${p.badge}</span>` : ""}
+                        <img src="${p.image}" alt="${p.name}" class="product-img" onclick="openOrderModal(${p.id})">
+                        <div class="card-body">
+                            <div class="card-title" onclick="openOrderModal(${p.id})">${p.name}</div>
+                            <div class="card-sub">${p.subtitle}</div>
+                            <div class="price-row">
+                                ${p.oldPrice ? `<span class="old-p">${p.oldPrice}</span>` : ""}
+                                <span class="new-p">${p.newPrice}</span>
+                            </div>
+                            <button class="btn-buy" onclick="openOrderModal(${p.id})">Buy Now ➔</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function openOrderModal(id) {
+            const p = siteData.products.find(item => item.id === id);
+            document.getElementById('modalImg').src = p.image;
+            document.getElementById('modalTitle').innerText = p.name;
+            document.getElementById('modalOldPrice').innerText = p.oldPrice;
+            document.getElementById('modalNewPrice').innerText = p.newPrice;
+            document.getElementById('modalNotes').innerText = p.notes;
+            document.getElementById('modalDesc').innerText = p.desc;
+            document.getElementById('selectedProduct').value = p.name;
+            document.getElementById('selectedPrice').value = p.newPrice;
+            document.getElementById('orderModal').style.display = "block";
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = "none";
+        }
+
+        document.getElementById('whatsappOrderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const message = `*NEW ORDER - ${siteData.brand}*%0A%0A` +
+                            `*Product:* ${document.getElementById('selectedProduct').value} (${document.getElementById('selectedPrice').value})%0A` +
+                            `*Package:* ${document.getElementById('custQty').value}%0A` +
+                            `*Name:* ${document.getElementById('custName').value}%0A` +
+                            `*Phone:* ${document.getElementById('custPhone').value}%0A` +
+                            `*Address:* ${document.getElementById('custAddress').value}%0A%0A` +
+                            `Please confirm my Cash on Delivery order.`;
+            window.open(`https://wa.me/${siteData.whatsapp}?text=${message}`, '_blank');
+        });
+
+        function openAdmin() {
+            const pass = prompt("Admin Password ඇතුළත් කරන්න:");
+            if (pass === "rose123") {
+                loadGeneralInputs();
+                resetProductForm();
+                renderAdminList();
+                document.getElementById('adminModal').style.display = "block";
+            } else if (pass !== null) {
+                alert("Password වැරදියි!");
+            }
+        }
+
+        function loadGeneralInputs() {
+            document.getElementById('editPageTitle').value = siteData.pageTitle;
+            document.getElementById('editTopBar').value = siteData.topBar;
+            document.getElementById('editBrand').value = siteData.brand;
+            document.getElementById('editHotline').value = siteData.hotline;
+            document.getElementById('editWhatsapp').value = siteData.whatsapp;
+            document.getElementById('editHeroTitle').value = siteData.heroTitle;
+            document.getElementById('editHeroSub').value = siteData.heroSub;
+            document.getElementById('editHeroBtn').value = siteData.heroBtn;
+            document.getElementById('editSectionTitle').value = siteData.sectionTitle;
+            document.getElementById('editTrust1').value = siteData.trust1;
+            document.getElementById('editTrust2').value = siteData.trust2;
+            document.getElementById('editTrust3').value = siteData.trust3;
+            document.getElementById('editFooter').value = siteData.footer;
+        }
+
+        function applyGeneralSettings() {
+            siteData.pageTitle = document.getElementById('editPageTitle').value;
+            siteData.topBar = document.getElementById('editTopBar').value;
+            siteData.brand = document.getElementById('editBrand').value;
+            siteData.hotline = document.getElementById('editHotline').value;
+            siteData.whatsapp = document.getElementById('editWhatsapp').value;
+            siteData.heroTitle = document.getElementById('editHeroTitle').value;
+            siteData.heroSub = document.getElementById('editHeroSub').value;
+            siteData.heroBtn = document.getElementById('editHeroBtn').value;
+            siteData.sectionTitle = document.getElementById('editSectionTitle').value;
+            siteData.trust1 = document.getElementById('editTrust1').value;
+            siteData.trust2 = document.getElementById('editTrust2').value;
+            siteData.trust3 = document.getElementById('editTrust3').value;
+            siteData.footer = document.getElementById('editFooter').value;
+            renderSite();
+            alert("Site Text වෙනස්කම් යාවත්කාලීන විය!");
+        }
+
+        function renderAdminList() {
+            const list = document.getElementById('adminProductList');
+            list.innerHTML = "";
+            siteData.products.forEach((p, index) => {
+                list.innerHTML += `
+                    <div class="admin-item">
+                        <span><b>${index + 1}. ${p.name}</b> - ${p.newPrice}</span>
+                        <div class="admin-actions">
+                            <button class="btn-mini btn-move" onclick="moveProduct(${index}, -1)">▲</button>
+                            <button class="btn-mini btn-move" onclick="moveProduct(${index}, 1)">▼</button>
+                            <button class="btn-mini btn-edit" onclick="startEditProduct(${index})">Edit</button>
+                            <button class="btn-mini btn-del" onclick="deleteProduct(${index})">Delete</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function moveProduct(index, direction) {
+            const newIndex = index + direction;
+            if (newIndex < 0 || newIndex >= siteData.products.length) return;
+            const temp = siteData.products[index];
+            siteData.products[index] = siteData.products[newIndex];
+            siteData.products[newIndex] = temp;
+            renderAdminList();
+            renderSite();
+        }
+
+        function startEditProduct(index) {
+            const p = siteData.products[index];
+            document.getElementById('editingIndex').value = index;
+            document.getElementById('productFormHeading').innerText = `5. Edit Perfume: ${p.name}`;
+            document.getElementById('saveProductBtn').innerText = "✓ Update Perfume";
+            document.getElementById('cancelEditBtn').style.display = "inline-block";
+
+            document.getElementById('pName').value = p.name;
+            document.getElementById('pSub').value = p.subtitle;
+            document.getElementById('pOld').value = p.oldPrice;
+            document.getElementById('pNew').value = p.newPrice;
+            document.getElementById('pBadge').value = p.badge;
+            document.getElementById('pImg').value = p.image;
+            document.getElementById('pNotes').value = p.notes;
+            document.getElementById('pDesc').value = p.desc;
+        }
+
+        function resetProductForm() {
+            document.getElementById('editingIndex').value = "-1";
+            document.getElementById('productFormHeading').innerText = "5. Add New Perfume";
+            document.getElementById('saveProductBtn').innerText = "+ Add Perfume";
+            document.getElementById('cancelEditBtn').style.display = "none";
+            ['pName', 'pSub', 'pOld', 'pNew', 'pBadge', 'pImg', 'pNotes', 'pDesc'].forEach(id => {
+                document.getElementById(id).value = "";
+            });
+        }
+
+        function saveProductForm() {
+            const name = document.getElementById('pName').value.trim();
+            const newPrice = document.getElementById('pNew').value.trim();
+            if (!name || !newPrice) {
+                alert("කරුණාකර Perfume නම සහ Sale Price ඇතුළත් කරන්න!");
+                return;
+            }
+
+            const editIdx = parseInt(document.getElementById('editingIndex').value, 10);
+            const existingId = editIdx >= 0 ? siteData.products[editIdx].id : Date.now();
+
+            const productObj = {
+                id: existingId,
+                name: name,
+                subtitle: document.getElementById('pSub').value.trim() || "Long Lasting Perfume",
+                oldPrice: document.getElementById('pOld').value.trim(),
+                newPrice: newPrice,
+                badge: document.getElementById('pBadge').value.trim(),
+                image: document.getElementById('pImg').value.trim() || "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80",
+                notes: document.getElementById('pNotes').value.trim(),
+                desc: document.getElementById('pDesc').value.trim()
+            };
+
+            if (editIdx >= 0) {
+                siteData.products[editIdx] = productObj;
+                alert("Perfume විස්තරය සාර්ථකව Edit විය!");
+            } else {
+                siteData.products.push(productObj);
+                alert("අලුත් Perfume එක එකතු විය!");
+            }
+
+            resetProductForm();
+            renderAdminList();
+            renderSite();
+        }
+
+        function deleteProduct(index) {
+            if (confirm("මෙම Perfume එක ඉවත් කරන්නද?")) {
+                siteData.products.splice(index, 1);
+                resetProductForm();
+                renderAdminList();
+                renderSite();
+            }
+        }
+
+        function exportUpdatedCode() {
+            applyGeneralSettings();
+
+            const configScript = document.getElementById('site-config');
+            configScript.textContent = `
+        let siteData = ${JSON.stringify(siteData, null, 4)};
+    `;
+
+            document.getElementById('adminModal').style.display = "none";
+            const fullHTML = "<!DOCTYPE html>
+" + document.documentElement.outerHTML;
+
+            navigator.clipboard.writeText(fullHTML).then(() => {
+                alert("✅ සම්පූර්ණ යාවත්කාලීන කළ Code එක Copy විය!\n\nදැන් GitHub වෙත ගොස් index.html ගොනුව Edit කර, පැරණි Code එක ඉවත් කර මෙය Paste කර Commit කරන්න.");
+            }).catch(() => {
+                alert("Copy කිරීමට නොහැකි විය. Browser Permissions පරීක්ෂා කරන්න.");
+            });
+        }
+
+        renderSite();
+    </script>
+</body>
+</html>
