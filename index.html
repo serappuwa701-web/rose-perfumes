@@ -1,160 +1,109 @@
 <!DOCTYPE html>
 <html lang="si">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title id="pageTitle">Rose Perfumes | Luxury Fragrances Sri Lanka</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f8fa" />
+  <title>සිංහල Knowledge LK | දැනුම සොයන ඔබට</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body class="light">
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="සිංහල Knowledge LK home">
+      <span class="brand-mark">K<span>+</span></span>
+      <span class="brand-name">සිංහල <b>Knowledge LK</b><small>LEARN • GROW • SHARE</small></span>
+    </a>
+    <nav class="desktop-nav">
+      <a href="#home" class="nav-link active">මුල් පිටුව</a>
+      <a href="#categories" class="nav-link">විෂයයන්</a>
+      <a href="#library" class="nav-link">සියලු වීඩියෝ</a>
+      <a href="#about" class="nav-link">අප ගැන</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">☼</button>
+      <button class="admin-btn" id="openAdmin">Admin Login <span>↗</span></button>
+      <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+    </div>
+  </header>
 
-    <div class="top-bar" id="displayTopBar"></div>
-
-    <header>
-        <div class="logo" id="displayBrand"></div>
-        <div class="hotline" id="displayHotline"></div>
-    </header>
-
-    <section class="hero">
-        <h1 id="displayHeroTitle"></h1>
-        <p id="displayHeroSub"></p>
-        <a href="#products" class="hero-btn" id="displayHeroBtn"></a>
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> ශ්‍රී ලංකාවේ දැනුමට අලුත් අවකාශයක්</div>
+        <h1>දැනුම සොයන ඔබට,<br><span>අලුත් ලෝකයක්.</span></h1>
+        <p class="hero-desc">ඔබට අවශ්‍ය අධ්‍යාපනික වීඩියෝ එකම තැනකින් සොයාගන්න. තාක්ෂණය, නිර්මාණකරණය, විද්‍යාව සහ තවත් බොහෝ දේ සිංහලෙන් ඉගෙනගන්න.</p>
+        <div class="hero-search">
+          <span>⌕</span><input id="heroSearch" type="search" placeholder="ඔබට ඉගෙනගන්න අවශ්‍ය දේ සොයන්න..." />
+          <button id="heroSearchBtn">සොයන්න</button>
+        </div>
+        <div class="hero-meta"><span>✦ නොමිලේ ඉගෙනගන්න</span><span>▶ YouTube වීඩියෝ</span><span>◈ නව දැනුම</span></div>
+      </div>
+      <div class="hero-art" aria-label="Learning illustration">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="hero-core"><div class="core-glow"></div><div class="book-icon">▤</div><div class="core-caption">KNOWLEDGE<br><b>IS POWER</b></div></div>
+        <div class="float-card card-ai"><span class="float-icon">✧</span><div><b>AI & Tech</b><small>අනාගතය ඉගෙනගන්න</small></div></div>
+        <div class="float-card card-code"><span class="float-icon">⌘</span><div><b>Programming</b><small>අලුත් හැකියාවන්</small></div></div>
+        <div class="float-card card-play"><span class="float-icon">▶</span><div><b>Learn by video</b><small>ඔබේ වේගයෙන්</small></div></div>
+      </div>
     </section>
 
-    <div class="container" id="products">
-        <h2 class="section-title" id="displaySectionTitle"></h2>
-        <div class="product-grid" id="productGrid"></div>
+    <section class="stats section-wrap">
+      <div><strong id="statVideos">0</strong><span>අධ්‍යාපනික වීඩියෝ</span></div>
+      <div><strong id="statCategories">10</strong><span>විෂය කාණ්ඩ</span></div>
+      <div><strong>100%</strong><span>දැනුමට කැපවූවක්</span></div>
+      <div><strong>24/7</strong><span>ඉගෙනගන්න නිදහස</span></div>
+    </section>
 
-        <div class="trust-grid">
-            <div class="trust-card" id="displayTrust1"></div>
-            <div class="trust-card" id="displayTrust2"></div>
-            <div class="trust-card" id="displayTrust3"></div>
-        </div>
+    <section class="section-wrap category-section" id="categories">
+      <div class="section-heading"><div><div class="eyebrow">EXPLORE BY TOPIC</div><h2>ඔබ කැමති විෂයය <span>තෝරන්න.</span></h2></div><a href="#library" class="text-link">සියල්ල බලන්න ↗</a></div>
+      <div class="category-grid" id="categoryGrid"></div>
+    </section>
+
+    <section class="section-wrap library-section" id="library">
+      <div class="section-heading library-heading"><div><div class="eyebrow">THE LEARNING LIBRARY</div><h2>දැනුමට <span>පිවිසෙන්න.</span></h2><p>ඔබ වෙනුවෙන් තෝරාගත් අධ්‍යාපනික වීඩියෝ.</p></div></div>
+      <div class="filter-row">
+        <div class="filter-chips" id="filterChips"><button class="chip selected" data-filter="all">සියල්ල</button></div>
+        <div class="library-tools"><input id="videoSearch" type="search" placeholder="වීඩියෝ සොයන්න..." /><select id="sortSelect" aria-label="Sort videos"><option value="new">අලුත්ම ඒවා</option><option value="title">නම අනුව</option></select></div>
+      </div>
+      <div class="video-grid" id="videoGrid"></div>
+      <div class="empty-state hidden" id="emptyState"><div>⌕</div><h3>වීඩියෝ හමු වුණේ නැහැ</h3><p>වෙනත් වචනයක් හෝ කාණ්ඩයක් භාවිතා කර සොයන්න.</p></div>
+    </section>
+
+    <section class="cta section-wrap">
+      <div class="cta-orb"></div><div><div class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</div><h2>අදම ඉගෙනගැනීම <span>ආරම්භ කරන්න.</span></h2><p>කුඩා පියවරකින් විශාල දැනුමක් කරා යමු.</p></div>
+      <a href="#library" class="cta-button">වීඩියෝ බලන්න <span>→</span></a>
+    </section>
+
+    <section class="about section-wrap" id="about"><div class="about-mark">K<span>+</span></div><div><div class="eyebrow">ABOUT US</div><h2>සිංහල Knowledge LK</h2><p>අන්තර්ජාලයේ ඇති ප්‍රයෝජනවත් අධ්‍යාපනික YouTube වීඩියෝ පහසුවෙන් සොයාගැනීමට සහ විෂය අනුව සංවිධානය කරගැනීමට නිර්මාණය කළ ඉගෙනුම් අවකාශයකි.</p></div></section>
+  </main>
+
+  <footer><a class="footer-brand" href="#">සිංහල <b>Knowledge LK</b></a><span>© <span id="year"></span> සිංහල Knowledge LK. Learn something new every day.</span><a href="#home">ඉහළට ↑</a></footer>
+
+  <div class="modal-backdrop hidden" id="videoModal">
+    <div class="modal video-modal"><button class="modal-close" data-close="videoModal">×</button><div class="player-wrap" id="playerWrap"></div><div class="video-modal-info"><div><span class="modal-category" id="modalCategory"></span><h2 id="modalTitle"></h2><p id="modalDescription"></p></div><button class="save-btn" id="modalSave">♡ Save</button></div><a id="youtubeLink" class="youtube-link" target="_blank" rel="noopener">YouTube හි බලන්න ↗</a></div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="adminModal">
+    <div class="modal admin-modal"><button class="modal-close" data-close="adminModal">×</button>
+      <div class="admin-login" id="adminLogin"><div class="admin-logo">K+</div><div class="eyebrow">KNOWLEDGE LK CONTROL ROOM</div><h2>Admin වෙත පිවිසෙන්න</h2><p>වීඩියෝ සහ කාණ්ඩ කළමනාකරණය කරන්න.</p><form id="loginForm"><label>Email Address<input id="adminEmail" type="email" autocomplete="username" required placeholder="admin@example.com" /></label><label>Password<input id="adminPass" type="password" autocomplete="current-password" required placeholder="Firebase password" /></label><button class="primary-btn full-btn" id="loginSubmit" type="submit">Secure Login →</button><p class="login-error" id="loginError" role="alert"></p></form></div>
+      <div class="admin-panel hidden" id="adminPanel">
+        <div class="admin-panel-head"><div><div class="eyebrow">CONTROL PANEL</div><h2>Admin Dashboard</h2></div><button class="logout-btn" id="logoutBtn">Logout ↗</button></div>
+        <div class="admin-stats"><div><b id="adminVideoCount">0</b><span>Videos</span></div><div><b id="adminCategoryCount">0</b><span>Categories</span></div></div>
+        <form id="videoForm" class="admin-form"><h3 id="formHeading">＋ අලුත් වීඩියෝවක් එක් කරන්න</h3><input type="hidden" id="editId" /><label>Video Title<input id="videoTitle" required maxlength="120" placeholder="වීඩියෝවේ නම" /></label><label>YouTube URL<input id="videoUrl" required type="url" placeholder="https://www.youtube.com/watch?v=..." /></label><label>Category<select id="videoCategory" required></select></label><label>Description<textarea id="videoDescription" rows="3" placeholder="වීඩියෝව ගැන කෙටි විස්තරයක්..."></textarea></label><div class="form-actions"><button class="primary-btn" type="submit" id="submitVideo">වීඩියෝව එක් කරන්න</button><button class="secondary-btn hidden" type="button" id="cancelEdit">අවලංගු කරන්න</button></div><p class="form-message" id="formMessage"></p></form>
+        <div class="admin-list-head"><h3>වීඩියෝ කළමනාකරණය</h3><span id="adminListCount"></span></div><div class="admin-video-list" id="adminVideoList"></div>
+        <div class="admin-note">🔒 Firebase Authentication සහ Cloud Firestore මඟින් ආරක්ෂිතව කළමනාකරණය වේ. Admin අවසරය ඇති ගිණුමට පමණක් වීඩියෝ එක් කිරීම, සංස්කරණය සහ මකා දැමීම කළ හැක.</div>
+      </div>
     </div>
-
-    <!-- Customer Order Modal -->
-    <div id="orderModal" class="modal">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closeModal('orderModal')">&times;</span>
-            <div class="modal-grid">
-                <div>
-                    <img id="modalImg" src="" alt="Perfume" class="modal-img">
-                    <p id="modalDesc" style="font-size: 14px; color: #444; margin-top: 12px;"></p>
-                </div>
-                <div>
-                    <h2 id="modalTitle" style="font-size: 22px; color: #111;"></h2>
-                    <div style="margin: 8px 0;">
-                        <span id="modalOldPrice" class="old-p"></span>
-                        <span id="modalNewPrice" class="new-p"></span>
-                    </div>
-                    <p id="modalNotes" style="font-size: 13px; background: #fff0f5; padding: 8px; border-radius: 6px; margin-bottom: 10px;"></p>
-
-                    <div class="order-box">
-                        <h4 style="color: var(--primary-dark); margin-bottom: 10px; text-align: center;">🛍️ දැන්ම ඇණවුම් කරන්න (COD)</h4>
-                        <form id="whatsappOrderForm">
-                            <input type="hidden" id="selectedProduct">
-                            <input type="hidden" id="selectedPrice">
-                            <div class="form-group"><label>ඔබේ නම (Full Name) *</label><input type="text" id="custName" required></div>
-                            <div class="form-group"><label>දුරකථන අංකය (Phone) *</label><input type="tel" id="custPhone" required></div>
-                            <div class="form-group"><label>ලිපිනය (Address) *</label><input type="text" id="custAddress" required></div>
-                            <div class="form-group">
-                                <label>ප්‍රමාණය (Quantity)</label>
-                                <select id="custQty">
-                                    <option value="1 Bottle">1 Bottle (+ Delivery Rs. 350)</option>
-                                    <option value="2 Bottles (Free Delivery)">2 Bottles (FREE Delivery 🔥)</option>
-                                </select>
-                            </div>
-                            <button type="submit" class="btn-submit">Confirm Order via WhatsApp ➔</button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Full Admin Editor Modal -->
-    <div id="adminModal" class="modal">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closeModal('adminModal')">&times;</span>
-            <h2 style="color: var(--primary); margin-bottom: 12px;">⚙️ Rose Perfumes - Full Site Editor</h2>
-
-            <div style="background: #fff8e1; padding: 12px; border-radius: 8px; font-size: 13px; margin-bottom: 16px; border: 1px solid #ffe082;">
-                <b>සම්පූර්ණ පාලනය:</b> පහත සෑම කොටසක්ම Edit කර වහාම Preview බලන්න. අවසානයේ <b>"Save & Copy Updated data.js for GitHub"</b> ඔබා GitHub හි <code>data.js</code> ගොනුවට Paste කරන්න.
-            </div>
-
-            <!-- 1. Brand & Top Settings -->
-            <div class="admin-box">
-                <h3>1. Brand, Top Bar & Contact Settings</h3>
-                <div class="form-group"><label>Top Bar Text</label><input type="text" id="editTopBar"></div>
-                <div class="grid-2">
-                    <div class="form-group"><label>Brand Name</label><input type="text" id="editBrand"></div>
-                    <div class="form-group"><label>Hotline Text</label><input type="text" id="editHotline"></div>
-                </div>
-                <div class="grid-2">
-                    <div class="form-group"><label>WhatsApp Number (94 සමඟ, බිංදුව නැතිව)</label><input type="text" id="editWhatsapp"></div>
-                    <div class="form-group"><label>Browser Tab Title</label><input type="text" id="editPageTitle"></div>
-                </div>
-            </div>
-
-            <!-- 2. Hero & Section Headings -->
-            <div class="admin-box">
-                <h3>2. Hero Banner & Section Headings</h3>
-                <div class="form-group"><label>Hero Main Title</label><input type="text" id="editHeroTitle"></div>
-                <div class="form-group"><label>Hero Subtitle</label><textarea id="editHeroSub" rows="2"></textarea></div>
-                <div class="grid-2">
-                    <div class="form-group"><label>Hero Button Text</label><input type="text" id="editHeroBtn"></div>
-                    <div class="form-group"><label>Products Section Title</label><input type="text" id="editSectionTitle"></div>
-                </div>
-            </div>
-
-            <!-- 3. Trust Badges & Footer -->
-            <div class="admin-box">
-                <h3>3. Trust Badges & Footer</h3>
-                <div class="grid-3">
-                    <div class="form-group"><label>Badge 1</label><input type="text" id="editTrust1"></div>
-                    <div class="form-group"><label>Badge 2</label><input type="text" id="editTrust2"></div>
-                    <div class="form-group"><label>Badge 3</label><input type="text" id="editTrust3"></div>
-                </div>
-                <div class="form-group"><label>Footer Text</label><input type="text" id="editFooter"></div>
-                <button type="button" class="btn-add" style="background:#455a64;" onclick="applyGeneralSettings()">✓ Apply Site Text Changes</button>
-            </div>
-
-            <!-- 4. Existing Perfumes -->
-            <div class="admin-box">
-                <h3>4. Manage Existing Perfumes (Edit / Order / Delete)</h3>
-                <div id="adminProductList"></div>
-            </div>
-
-            <!-- 5. Add or Edit Perfume Form -->
-            <div class="admin-box">
-                <h3 id="productFormHeading">5. Add New Perfume</h3>
-                <input type="hidden" id="editingIndex" value="-1">
-                <div class="grid-2">
-                    <div class="form-group"><label>Perfume Name *</label><input type="text" id="pName" placeholder="Rose Royal Oud (100ml)"></div>
-                    <div class="form-group"><label>Short Subtitle</label><input type="text" id="pSub" placeholder="Unisex | Long Lasting"></div>
-                </div>
-                <div class="grid-3">
-                    <div class="form-group"><label>Old Price</label><input type="text" id="pOld" placeholder="Rs. 4,500"></div>
-                    <div class="form-group"><label>Sale Price *</label><input type="text" id="pNew" placeholder="Rs. 3,490"></div>
-                    <div class="form-group"><label>Badge</label><input type="text" id="pBadge" placeholder="BEST SELLER"></div>
-                </div>
-                <div class="form-group"><label>Image Path or URL (උදා: images/perfume1.jpg හෝ https://...)</label><input type="text" id="pImg"></div>
-                <div class="form-group"><label>Fragrance Notes</label><input type="text" id="pNotes" placeholder="🌿 Notes: Damask Rose, Oud, Vanilla"></div>
-                <div class="form-group"><label>Full Description</label><textarea id="pDesc" rows="2"></textarea></div>
-                <button type="button" class="btn-add" id="saveProductBtn" onclick="saveProductForm()">+ Add Perfume</button>
-                <button type="button" class="btn-cancel" id="cancelEditBtn" style="display:none;" onclick="resetProductForm()">Cancel Edit</button>
-            </div>
-
-            <button type="button" class="btn-export" onclick="exportUpdatedDataJS()">💾 Save & Copy Updated data.js for GitHub</button>
-        </div>
-    </div>
-
-    <footer>
-        <p id="displayFooter"></p>
-        <span class="admin-link" onclick="openAdmin()">⚙️ Admin Edit</span>
-    </footer>
-
-    <script src="data.js"></script>
-    <script src="script.js"></script>
+  </div>
+  <div class="toast" id="toast"></div>
+  <!-- Firebase Web SDK (compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
